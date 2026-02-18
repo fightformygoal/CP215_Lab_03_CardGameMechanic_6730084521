@@ -1,0 +1,141 @@
+@startuml
+class deck.Deck {
+- String name
+- int deckSize
+- Card[] deckList
++ <<Create>> Deck(String,Card[])
++ int insertCard(Card)
++ Card removeCard(int)
++ String toString()
++ String getName()
++ void setName(String)
++ int getDeckSize()
++ void setDeckSize(int)
++ Card[] getDeckList()
++ void setDeckList(Card[])
+}
+
+
+class card.type.DebuffUnitCard {
+- int debuffPower
++ <<Create>> DebuffUnitCard(String,String,int,int,int,int)
++ int attackUnit(UnitCard)
++ int getDebuffPower()
++ void setDebuffPower(int)
+}
+
+
+abstract class card.base.SpellCard {
+- String name
+- String flavorText
+- int bloodCost
+- boolean isBurstSpeed
++ <<Create>> SpellCard(String,String,int,boolean)
++ String toString()
++ {abstract}void castSpell(UnitCard)
++ String getName()
++ void setName(String)
++ String getFlavorText()
++ void setFlavorText(String)
++ int getBloodCost()
++ void setBloodCost(int)
++ boolean isBurstSpeed()
++ void setBurstSpeed(boolean)
+}
+
+
+class card.type.NormalUnitCard {
++ <<Create>> NormalUnitCard(String,String,int,int,int)
++ int attackUnit(UnitCard)
+}
+
+class card.type.LeaderUnitCard {
+- int buffPower
+- int buffHealth
++ <<Create>> LeaderUnitCard(String,String,int,int,int,int,int)
++ int attackUnit(UnitCard)
++ void buffUnit(UnitCard[])
++ String toString()
++ int getBuffPower()
++ void setBuffPower(int)
++ int getBuffHealth()
++ void setBuffHealth(int)
+}
+
+
+class card.type.BuffSpellCard {
+- int powerIncrease
++ <<Create>> BuffSpellCard(String,String,int,boolean,int)
++ void castSpell(UnitCard)
++ int getPowerIncrease()
++ void setPowerIncrease(int)
+}
+
+
+abstract class card.base.Card {
+- String name
+- String flavorText
+- int bloodCost
++ <<Create>> Card(String,String,int)
++ {abstract}String toString()
++ String getName()
++ int getBloodCost()
++ String getFlavorText()
++ void setName(String)
++ void setFlavorText(String)
++ void setBloodCost(int)
++ boolean equals(UnitCard)
++ Object clone()
+}
+
+
+class card.type.DamageSpellCard {
+- int damage
++ <<Create>> DamageSpellCard(String,String,int,boolean,int)
++ void castSpell(UnitCard)
++ int getDamage()
++ void setDamage(int)
+}
+
+
+abstract class card.base.UnitCard {
+# String name
+# String flavorText
+# int bloodCost
+# int power
+# int health
++ <<Create>> UnitCard(String,String,int,int,int)
++ {abstract}int attackUnit(UnitCard)
++ int attackPlayer(Player)
++ String toString()
++ String getName()
++ void setName(String)
++ String getFlavorText()
++ void setFlavorText(String)
++ int getPower()
++ void setPower(int)
++ int getBloodCost()
++ void setBloodCost(int)
++ int getHealth()
++ void setHealth(int)
+}
+
+
+class card.type.VenomUnitCard {
++ <<Create>> VenomUnitCard(String,String,int,int,int)
++ int attackUnit(UnitCard)
++ int dead(Player)
+}
+
+
+
+card.base.UnitCard <|-- card.type.DebuffUnitCard
+card.base.Card <|-- card.base.SpellCard
+card.base.UnitCard <|-- card.type.NormalUnitCard
+card.base.UnitCard <|-- card.type.LeaderUnitCard
+card.base.SpellCard <|-- card.type.BuffSpellCard
+card.base.Cloneable <|.. card.base.Card
+card.base.SpellCard <|-- card.type.DamageSpellCard
+card.base.Card <|-- card.base.UnitCard
+card.base.UnitCard <|-- card.type.VenomUnitCard
+@enduml
